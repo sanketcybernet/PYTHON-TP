@@ -45,23 +45,3 @@ while True:
     print("Wrong Choice")
 '''
 
-blance = int (20000)
-while True:
-    print("1.Check Blance \n2.Deposit \n3.Withdraw \n4.Cancle ")
-    Choice = int(input("Select 1 To 4: "))
-    if Choice == 1:
-        print(f"Your Blance Is :- {blance}")
-    elif Choice == 2:
-        deposite = int(input("Enter Your Amount:-"))
-        blance = blance+deposite
-        print(f"Your Current Blance Is :- {blance}")
-    elif Choice == 3:
-        withdraw =int(input("Enter Your Amount:-"))
-        blance = blance - withdraw
-        print(f"Your Current Blance Is :-{blance}")
-    elif Choice == 4:
-        print("exit")
-        break
-    else:
-        print("Wrong Choice Try Again")
-
