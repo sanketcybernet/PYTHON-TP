@@ -11,14 +11,11 @@ class Billing:
             "Quantity": quantity,
             "Price": price
         }
-
         print("Product Added Successfully!")
 
     def Display_Bill(self):
         total = 0
-
         print("\n----- Your Bill -----")
-
         for name, details in self.products.items():
             amount = details["Quantity"] * details["Price"]
 
