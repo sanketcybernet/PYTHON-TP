@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Details</title>
+</head>
+<body>
+
+    <h1>Employee Details</h1>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Employee ID</th>
+            <td>{{ employee.id }}</td>
+        </tr>
+
+        <tr>
+            <th>Name</th>
+            <td>{{ employee.emp_name }}</td>
+        </tr>
+
+        <tr>
+            <th>Salary</th>
+            <td>{{ employee.emp_salary }}</td>
+        </tr>
+
+        <tr>
+            <th>Experience</th>
+            <td>{{ employee.emp_experience }} Years</td>
+        </tr>
+
+        <tr>
+            <th>Department</th>
+            <td>{{ employee.department.dept_name }}</td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <a href="{% url 'employee_list' %}">
+        Back to Employee List
+    </a>
+
+</body>
+</html>

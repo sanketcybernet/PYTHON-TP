@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee List</title>
+</head>
+<body>
+
+    <h1>Employee List</h1>
+
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Salary</th>
+            <th>Experience</th>
+            <th>Department</th>
+        </tr>
+
+        {% for emp in employees %}
+        <tr>
+            <td>
+                <a href="{% url 'employee_detail' emp.id %}">
+                    {{ emp.emp_name }}
+                </a>
+            </td>
+
+            <td>{{ emp.emp_salary }}</td>
+            <td>{{ emp.emp_experience }}</td>
+            <td>{{ emp.department.dept_name }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
