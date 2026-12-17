@@ -1,0 +1,92 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-primary">Renew Membership</h2>
+            <p class="text-muted">Extend the member's gym membership.</p>
+        </div>
+
+        <a href="{% url 'memberships:membership_list' %}"
+           class="btn btn-outline-secondary">
+            Back
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">Member Details</h5>
+
+            <p>
+                <strong>Member:</strong>
+                {{ membership.member.full_name }}
+            </p>
+
+            <p>
+                <strong>Current Plan:</strong>
+                {{ membership.plan.name }}
+            </p>
+
+            <p>
+                <strong>Current Expiry Date:</strong>
+                {{ membership.end_date|date:"d M Y" }}
+            </p>
+
+            <hr>
+
+            <h5 class="fw-bold mb-3">Select New Plan</h5>
+
+            {% if plans %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        Membership Plan
+                    </label>
+
+                    <select name="plan"
+                            class="form-select"
+                            required>
+
+                        <option value="">Select Plan</option>
+
+                        {% for plan in plans %}
+                        <option value="{{ plan.id }}">
+                            {{ plan.name }} -
+                            {{ plan.get_duration_display }} -
+                            ₹{{ plan.price }}
+                            ({{ plan.duration_days }} days)
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Renew Membership
+                </button>
+
+            </form>
+
+            {% else %}
+
+            <div class="alert alert-warning">
+                No active membership plans available.
+                Please create a plan first.
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

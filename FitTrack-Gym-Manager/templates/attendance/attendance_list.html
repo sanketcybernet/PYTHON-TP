@@ -1,0 +1,301 @@
+
+{% extends "base.html" %}
+
+{% block title %}Attendance | NEXORA{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-3">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark">Attendance Management</h2>
+            <p class="text-muted">Track daily gym member attendance and reports.</p>
+        </div>
+
+        <a href="{% url 'attendance:attendance_checkin' %}"
+           class="btn btn-primary">
+            + Member Check-In
+        </a>
+    </div>
+
+    <!-- STATISTICS CARDS -->
+    <div class="row mb-4">
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm p-3 h-100">
+                <h6 class="text-muted">Today's Attendance</h6>
+                <h2 class="fw-bold text-primary">{{ today_count }}</h2>
+                <small class="text-muted">Check-ins today</small>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm p-3 h-100">
+                <h6 class="text-muted">Total Attendance</h6>
+                <h2 class="fw-bold text-primary">{{ total_attendance }}</h2>
+                <small class="text-muted">All records</small>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm p-3 h-100">
+                <h6 class="text-muted">This Month</h6>
+                <h2 class="fw-bold text-success">{{ monthly_count }}</h2>
+                <small class="text-muted">Monthly check-ins</small>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm p-3 h-100">
+                <h6 class="text-muted">Last 7 Days</h6>
+                <h2 class="fw-bold text-info">{{ weekly_attendance }}</h2>
+                <small class="text-muted">Weekly check-ins</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TODAY'S ATTENDANCE -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Today's Attendance</h5>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Member Name</th>
+                            <th>Check-In Time</th>
+                            <th>Check-Out Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for record in today_attendance %}
+                        <tr>
+                            <td class="fw-semibold">
+                                {{ record.member.full_name }}
+                            </td>
+
+                            <td>
+                                {{ record.check_in|date:"h:i A" }}
+                            </td>
+
+                            <td>
+                                {% if record.check_out %}
+                                    {{ record.check_out|date:"h:i A" }}
+                                {% else %}
+                                    <span class="text-muted">Not Checked Out</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if record.check_out %}
+                                    <span class="badge bg-secondary">Completed</span>
+                                {% else %}
+                                    <span class="badge bg-success">Present</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-3">
+                                No attendance for today.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MEMBER-WISE MONTHLY REPORT -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Member-wise Monthly Attendance</h5>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Member Name</th>
+                            <th>Attendance Days</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for member in member_attendance %}
+                        <tr>
+                            <td>{{ member.member__member_id }}</td>
+                            <td class="fw-semibold">
+                                {{ member.member__full_name }}
+                            </td>
+                            <td>
+                                <span class="badge bg-primary">
+                                    {{ member.total_days }} Days
+                                </span>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-3">
+                                No monthly attendance data available.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MONTHLY REPORT -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Monthly Attendance Report</h5>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Month</th>
+                            <th>Total Attendance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for report in monthly_report %}
+                        <tr>
+                            <td>
+                                {{ report.month|date:"F Y" }}
+                            </td>
+                            <td>
+                                <span class="badge bg-info text-dark">
+                                    {{ report.total }}
+                                </span>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="2" class="text-center text-muted py-3">
+                                No monthly reports available.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- COMPLETE ATTENDANCE HISTORY -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Complete Attendance History</h5>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Member Name</th>
+                            <th>Attendance Date</th>
+                            <th>Check-In</th>
+                            <th>Check-Out</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in attendance_records %}
+                        <tr>
+
+                            <td class="fw-semibold">
+                                {{ record.member.full_name }}
+                            </td>
+
+                            <td>
+                                {{ record.attendance_date|date:"d M Y" }}
+                            </td>
+
+                            <td>
+                                {{ record.check_in|date:"h:i A" }}
+                            </td>
+
+                            <td>
+                                {% if record.check_out %}
+                                    {{ record.check_out|date:"h:i A" }}
+                                {% else %}
+                                    <span class="text-muted">Not Checked Out</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if record.check_out %}
+                                    <span class="badge bg-secondary">Completed</span>
+                                {% else %}
+                                    <span class="badge bg-success">Present</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if not record.check_out %}
+                                    <form method="POST"
+                                          action="{% url 'attendance:attendance_checkout' record.pk %}"
+                                          onsubmit="return confirm('Confirm member check-out?');">
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            Check-Out
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <span class="text-muted">Completed</span>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">
+                                No attendance records found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

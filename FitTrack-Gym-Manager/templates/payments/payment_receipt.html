@@ -1,0 +1,168 @@
+
+{% extends "base.html" %}
+
+{% block title %}Payment Receipt | NEXORA{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">Payment Receipt</h2>
+
+        <button onclick="window.print()" class="btn btn-primary">
+            Print Receipt
+        </button>
+    </div>
+
+    <div class="card border-0 shadow-sm" id="receipt">
+        <div class="card-body p-5">
+
+            <div class="text-center mb-4">
+                <h1 class="fw-bold text-primary">NEXORA</h1>
+                <p class="text-muted">GYM MANAGEMENT SYSTEM</p>
+                <h4 class="fw-bold">PAYMENT RECEIPT</h4>
+            </div>
+
+            <hr>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <p><strong>Receipt Number:</strong>
+                        {{ receipt_number }}</p>
+
+                    <p><strong>Payment Date:</strong>
+                        {{ payment.payment_date|date:"d M Y, h:i A" }}</p>
+                </div>
+
+                <div class="col-md-6 text-md-end">
+                    <p><strong>Payment Status:</strong>
+                        {{ payment.get_payment_status_display }}</p>
+                </div>
+            </div>
+
+            <h5 class="fw-bold text-primary mb-3">Member Details</h5>
+
+            <p>
+                <strong>Member Name:</strong>
+                {{ payment.membership.member.full_name }}
+            </p>
+
+            <p>
+                <strong>Member ID:</strong>
+                {{ payment.membership.member.member_id }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ payment.membership.member.email }}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                {{ payment.membership.member.phone }}
+            </p>
+
+            <hr>
+
+            <h5 class="fw-bold text-primary mb-3">Membership Details</h5>
+
+            <p>
+                <strong>Plan:</strong>
+                {{ payment.membership.plan.name }}
+            </p>
+
+            <p>
+                <strong>Start Date:</strong>
+                {{ payment.membership.start_date|date:"d M Y" }}
+            </p>
+
+            <p>
+                <strong>Expiry Date:</strong>
+                {{ payment.membership.end_date|date:"d M Y" }}
+            </p>
+
+            <hr>
+
+            <h5 class="fw-bold text-primary mb-3">Payment Details</h5>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Description</th>
+                            <th>Payment Method</th>
+                            <th>Transaction ID</th>
+                            <th class="text-end">Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>{{ payment.membership.plan.name }}</td>
+                            <td>{{ payment.get_payment_method_display }}</td>
+                            <td>{{ payment.transaction_id|default:"N/A" }}</td>
+                            <td class="text-end fw-bold">
+                                ₹{{ payment.amount }}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-end mt-4">
+                <h4 class="fw-bold text-primary">
+                    Total: ₹{{ payment.amount }}
+                </h4>
+            </div>
+
+            {% if payment.notes %}
+            <hr>
+            <p><strong>Notes:</strong> {{ payment.notes }}</p>
+            {% endif %}
+
+            <hr>
+
+            <div class="text-center mt-4">
+                <p class="fw-bold">Thank You for Choosing NEXORA!</p>
+                <p class="text-muted small">
+                    This is a computer-generated payment receipt.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+@media print {
+
+    body {
+        background: white !important;
+    }
+
+    .sidebar,
+    nav,
+    .btn,
+    button {
+        display: none !important;
+    }
+
+    #receipt {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+
+    #receipt .card-body {
+        padding: 20px !important;
+    }
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+}
+</style>
+
+{% endblock %}

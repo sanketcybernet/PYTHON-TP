@@ -1,0 +1,114 @@
+
+{% extends "base.html" %}
+
+{% block title %}Memberships | NEXORA{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-3">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark">Member Memberships</h2>
+            <p class="text-muted">Manage memberships assigned to gym members.</p>
+        </div>
+
+        <a href="{% url 'memberships:membership_create' %}"
+           class="btn btn-primary">
+            + Assign Membership
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <h5 class="fw-bold">All Memberships</h5>
+            <p class="text-muted">
+                Total Memberships: {{ total_memberships }}
+            </p>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Member</th>
+                            <th>Plan</th>
+                            <th>Start Date</th>
+                            <th>Expiry Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for membership in memberships %}
+                        <tr>
+                            <td class="fw-semibold">
+                                {{ membership.member.full_name }}
+                            </td>
+
+                            <td>{{ membership.plan.name }}</td>
+
+                            <td>{{ membership.start_date|date:"d M Y" }}</td>
+
+                            <td>{{ membership.end_date|date:"d M Y" }}</td>
+
+                            <td>
+                                {% if membership.status == "ACTIVE" %}
+                                    <span class="badge bg-success">Active</span>
+                                {% elif membership.status == "EXPIRED" %}
+                                    <span class="badge bg-danger">Expired</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Cancelled</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <div class="d-flex gap-2">
+
+                                    <a href="{% url 'memberships:membership_renew' membership.pk %}"
+                                       class="btn btn-sm btn-outline-success">
+                                        Renew
+                                    </a>
+
+                                    <a href="{% url 'memberships:membership_edit' membership.pk %}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Edit
+                                    </a>
+
+                                    <form method="POST"
+                                          action="{% url 'memberships:membership_delete' membership.pk %}"
+                                          class="d-inline"
+                                          onsubmit="return confirm('Are you sure you want to delete this membership?');">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">
+                                No memberships assigned yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,125 @@
+
+{% extends "base.html" %}
+
+{% block title %}Trainer Assignments | NEXORA{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-3">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark">Trainer Assignments</h2>
+            <p class="text-muted">Manage trainers assigned to gym members.</p>
+        </div>
+
+        <a href="{% url 'trainers:assignment_create' %}"
+           class="btn btn-primary">
+            + Assign Trainer
+        </a>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-3">
+                <h6 class="text-muted">Active Assignments</h6>
+                <h2 class="fw-bold text-primary">{{ total_assignments }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- ASSIGNMENT TABLE -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">All Assignments</h5>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Trainer Name</th>
+                            <th>Member Name</th>
+                            <th>Assigned Date</th>
+                            <th>Notes</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for assignment in assignments %}
+                        <tr>
+
+                            <td class="fw-semibold">
+                                {{ assignment.trainer.full_name }}
+                            </td>
+
+                            <td>
+                                {{ assignment.member.full_name }}
+                            </td>
+
+                            <td>
+                                {{ assignment.assigned_date|date:"d M Y" }}
+                            </td>
+
+                            <td>
+                                {{ assignment.notes|default:"-" }}
+                            </td>
+
+                            <td>
+                                {% if assignment.is_active %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Inactive</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <div class="d-flex gap-2">
+
+                                    <a href="{% url 'trainers:assignment_edit' assignment.pk %}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Edit
+                                    </a>
+
+                                    <form method="POST"
+                                          action="{% url 'trainers:assignment_delete' assignment.pk %}"
+                                          onsubmit="return confirm('Delete this assignment?');">
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="6"
+                                class="text-center text-muted py-4">
+                                No trainer assignments found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

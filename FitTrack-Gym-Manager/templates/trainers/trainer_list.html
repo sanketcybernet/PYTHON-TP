@@ -1,0 +1,195 @@
+
+{% extends "base.html" %}
+
+{% block title %}Trainers | NEXORA{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">Trainer Management</h2>
+            <p class="text-muted">Manage your gym trainers</p>
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <a href="{% url 'trainers:assignment_list' %}"
+               class="btn btn-outline-primary">
+                Manage Assignments
+            </a>
+
+            <a href="{% url 'trainers:trainer_create' %}"
+               class="btn btn-primary">
+                + Add New Trainer
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Trainers</h6>
+
+                    <h2 class="fw-bold text-primary">
+                        {{ total_trainers }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TRAINER TABLE -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Specialization</th>
+                            <th>Experience</th>
+                            <th>Salary</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for trainer in trainers %}
+
+                        <tr>
+
+                            <!-- NAME -->
+                            <td class="fw-semibold">
+                                {{ trainer.full_name }}
+                            </td>
+
+                            <!-- EMAIL -->
+                            <td>
+                                {{ trainer.email }}
+                            </td>
+
+                            <!-- PHONE -->
+                            <td>
+                                {{ trainer.phone }}
+                            </td>
+
+                            <!-- SPECIALIZATION -->
+                            <td>
+                                {{ trainer.get_specialization_display }}
+                            </td>
+
+                            <!-- EXPERIENCE -->
+                            <td>
+                                {{ trainer.experience_years }} Years
+                            </td>
+
+                            <!-- SALARY -->
+                            <td>
+                                ₹{{ trainer.salary }}
+                            </td>
+
+                            <!-- STATUS -->
+                            <td>
+
+                                {% if trainer.is_active %}
+
+                                    <span class="badge bg-success">
+                                        Active
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-secondary">
+                                        Inactive
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- ACTIONS -->
+                            <td>
+
+                                <div class="d-flex gap-2">
+
+                                    <!-- VIEW DETAILS -->
+                                    <a href="{% url 'trainers:trainer_detail' trainer.pk %}"
+                                       class="btn btn-sm btn-outline-info">
+                                        View
+                                    </a>
+
+                                    <!-- EDIT -->
+                                    <a href="{% url 'trainers:trainer_edit' trainer.pk %}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Edit
+                                    </a>
+
+                                    <!-- DELETE -->
+                                    <form method="POST"
+                                          action="{% url 'trainers:trainer_delete' trainer.pk %}"
+                                          onsubmit="return confirm('Delete this trainer?');">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="8"
+                                class="text-center text-muted py-4">
+
+                                No trainers found.
+                                Add your first trainer.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
